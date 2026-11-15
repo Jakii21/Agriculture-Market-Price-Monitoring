@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPrice Monitor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="dashboard-header">
+            <h1>AgriPrice Monitor</h1>
+            <p>Philippine Agricultural Commodity Price Analysis</p>
+        </header>
+
+        <section class="filter-section">
+            <h2><i class="fas fa-filter"></i> Filters</h2>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="cityFilter">Select City:</label>
+                    <select id="cityFilter" class="filter-select">
+                        <option value="">All Cities</option>
+                        <option value="Paranaque">Paranaque</option>
+                        <option value="Las Pinas">Las Pinas</option>
+                        <option value="Muntinlupa">Muntinlupa</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="marketFilter">Select Market:</label>
+                    <select id="marketFilter" class="filter-select">
+                        <option value="">All Markets</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="categoryFilter">Select Category:</label>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="Rice">Rice</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Meat">Meat</option>
+                        <option value="Fruits">Fruits</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="dateFilter">Select Scraped Date:</label>
+                    <select id="dateFilter" class="filter-select">
+                        <option value="">All Dates</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="kpi-section">
+            <h2><i class="fas fa-stats"></i> Key Performance Indicators</h2>
+            <div class="kpi-cards">
+                <div class="kpi-card overall-avg">
+                    <div class="kpi-label">Overall Average Price</div>
+                    <div class="kpi-value" id="kpiOverallAverage">Loading...</div>
+                    <div class="kpi-subvalue" id="kpiOverallAverageLabel">PHP</div>
+                </div>
+                <div class="kpi-card total-markets">
+                    <div class="kpi-label">Total Markets</div>
+                    <div class="kpi-value" id="kpiTotalMarkets">Loading...</div>
+                </div>
+                <div class="kpi-card total-items">
+                    <div class="kpi-label">Total Items</div>
+                    <div class="kpi-value" id="kpiTotalItems">Loading...</div>
+                </div>
+                <div class="kpi-card total-records">
+                    <div class="kpi-label">Total Records</div>
+                    <div class="kpi-value" id="kpiTotalRecords">Loading...</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <h2><i class="fas fa-chart-line"></i> Price Trend Analysis</h2>
+            <div class="chart-container">
+                <canvas id="priceTrendChart"></canvas>
+            </div>
+        </section>
+
+        <section class="market-averages-section">
+            <h2><i class="fas fa-building"></i> Average Prices by Market</h2>
+            <div class="market-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Market</th>
+                            <th>Average Price</th>
+                            <th>Price Records</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marketAveragesBody">
+                        <tr><td colspan="3" class="loading">Loading market data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="items-table-section">
+            <h2><i class="fas fa-table"></i> Items and Specifications</h2>
+            <div class="table-search">
+                <input type="text" id="itemSearch" placeholder="Search items...">
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Specification</th>
+                            <th>Category</th>
+                            <th>City</th>
+                            <th>Market</th>
+                            <th>Scraped Date</th>
+                            <th>Average Price</th>
+                            <th>Currency</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsBody">
+                        <tr><td colspan="8" class="loading">Loading items...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
